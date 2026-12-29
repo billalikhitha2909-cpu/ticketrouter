@@ -4,8 +4,8 @@ WORKDIR /app
 
 COPY requirements-mlflow.txt .
 
-RUN pip install --no-cache-dir -r requirements-mlflow.txt
+RUN pip install --no-cache-dir --no-compile -r requirements-mlflow.txt
 
 EXPOSE 5000
 
-CMD ["sh", "-c", "mkdir -p /tmp/mlflow-artifacts && mlflow server --host 0.0.0.0 --port ${PORT:-5000} --workers 1 --disable-security-middleware --backend-store-uri \"$MLFLOW_BACKEND_STORE_URI\" --artifacts-destination \"$MLFLOW_ARTIFACTS_DESTINATION\""]
+CMD ["sh", "-c", "mkdir -p /tmp/mlflow-artifacts && mlflow server --host 0.0.0.0 --port ${PORT:-5000} --workers 1 --backend-store-uri \"$MLFLOW_BACKEND_STORE_URI\" --artifacts-destination \"$MLFLOW_ARTIFACTS_DESTINATION\""]
