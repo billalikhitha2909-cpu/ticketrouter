@@ -2,7 +2,8 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "https://ticketrouter-api-85ft.onrender.com",
-  timeout: 15000,
+  // Render free instances can take 50+ seconds to wake after idle.
+  timeout: 90000,
   headers: {
     "Content-Type": "application/json",
   },
