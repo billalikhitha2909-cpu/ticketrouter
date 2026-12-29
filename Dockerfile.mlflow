@@ -6,6 +6,27 @@ COPY requirements-mlflow.txt .
 
 RUN pip install --no-cache-dir --no-compile -r requirements-mlflow.txt
 
+COPY mlflow-ui-brand.css /tmp/mlflow-ui-brand.css
+COPY mlflow-ui-brand.js /tmp/mlflow-ui-brand.js
+
+RUN python - <<'PY'
+from pathlib import Path
+import mlflow
+
+build_dir = Path(mlflow.__file__).parent / "server" / "js" / "build"
+index = build_dir / "index.html"
+html = index.read_text(encoding="utf-8")
+css = Path("/tmp/mlflow-ui-brand.css").read_text(encoding="utf-8")
+js = Path("/tmp/mlflow-ui-brand.js").read_text(encoding="utf-8")
+injection = (
+    "<style>body.lb-mlflow-branded{--lb-nav:232px;}\n" + css + "</style>"
+    "<script>document.body.classList.add('lb-mlflow-branded');\n" + js + "</script>"
+)
+if "</body>" not in html:
+    raise RuntimeError(f"MLflow UI entry point not found at {index}")
+index.write_text(html.replace("</body>", injection + "</body>", 1), encoding="utf-8")
+PY
+
 EXPOSE 5000
 
 CMD ["sh", "-c", "export MLFLOW_DISABLE_TELEMETRY=true && export MLFLOW_SERVER_JOB_ENABLE_PERIODIC_TASKS=false && mkdir -p /tmp/mlflow-artifacts && mlflow server --host 0.0.0.0 --port ${PORT:-5000} --workers 1 --backend-store-uri sqlite:////tmp/mlflow.db --artifacts-destination \"$MLFLOW_ARTIFACTS_DESTINATION\""]
