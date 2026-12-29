@@ -1,3 +1,2 @@
-mlflow==3.19.0
+mlflow==2.22.4
 psycopg[binary]>=3.2,<4
-boto3>=1.35
