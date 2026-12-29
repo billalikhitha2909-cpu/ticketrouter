@@ -8,17 +8,27 @@
     <div class="lb-brand">
       <div><strong>Likhitha Billa</strong><span>MLflow workspace</span></div>
     </div>
-    <div class="lb-section-label">WORKSPACE</div>
+    <div class="lb-mode-switch" aria-label="MLflow workspaces">
+      <a class="lb-mode-pill" href="/#/models" data-section="registry">GenAI</a>
+      <a class="lb-mode-pill" href="/#/experiments" data-section="experiments">Model training</a>
+    </div>
+    <nav class="lb-navigation" aria-label="Workspace">
+    <a class="lb-nav-link" href="/#/" data-section="home">
+      <span class="lb-nav-icon">⌂</span><span>Home</span>
+    </a>
     <a class="lb-nav-link" href="/#/experiments" data-section="experiments">
-      <span class="lb-nav-icon">◫</span><span>Experiments</span>
+      <span class="lb-nav-icon">♙</span><span>Experiments</span>
     </a>
-    <a class="lb-nav-link" href="/#/models" data-section="models">
-      <span class="lb-nav-icon">◇</span><span>Models</span>
+    <a class="lb-nav-link" href="/#/models" data-section="registry">
+      <span class="lb-nav-icon">✧</span><span>AI Registry</span>
     </a>
-    <div class="lb-divider"></div>
-    <div class="lb-project-card">
-      <span class="lb-project-dot"></span>
-      <div><strong>TicketRouter</strong><span>Model tracking</span></div>
+    <a class="lb-nav-link" href="https://mlflow.org/docs/latest/genai/governance/ai-gateway/" target="_blank" rel="noreferrer">
+      <span class="lb-nav-icon">♧</span><span>AI Gateway</span><span class="lb-new-tag">New</span>
+    </a>
+    </nav>
+    <div class="lb-bottom-links">
+      <a href="https://mlflow.org/docs/latest/genai/" target="_blank" rel="noreferrer"><span>▤</span>Docs <span class="lb-external">↗</span></a>
+      <a href="/#/settings"><span>⚙</span>Settings</a>
     </div>
     <div class="lb-nav-footer">Personal ML workspace</div>
   `;
@@ -57,9 +67,13 @@
   });
 
   const updateActive = () => {
-    const section = location.hash.includes("/models") ? "models" : "experiments";
+    const hash = location.hash;
+    const section = hash.includes("/models") ? "registry" : hash === "" || hash === "#/" ? "home" : "experiments";
     nav.querySelectorAll(".lb-nav-link").forEach((link) => {
       link.classList.toggle("lb-active", link.dataset.section === section);
+    });
+    nav.querySelectorAll(".lb-mode-pill").forEach((link) => {
+      link.classList.toggle("lb-mode-active", link.dataset.section === section);
     });
   };
   updateActive();
