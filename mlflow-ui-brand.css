@@ -14,7 +14,7 @@
   transition: transform .2s ease;
 }
 #likhitha-mlflow-nav * { box-sizing: border-box; }
-#likhitha-mlflow-nav .lb-brand { display: flex; align-items: center; padding: 5px 10px 29px; }
+#likhitha-mlflow-nav .lb-brand { display: flex; align-items: center; min-height: 40px; padding: 5px 7px 29px 58px; }
 #likhitha-mlflow-nav .lb-brand strong, #likhitha-mlflow-nav .lb-brand span, #likhitha-mlflow-nav .lb-project-card strong, #likhitha-mlflow-nav .lb-project-card span { display: block; }
 #likhitha-mlflow-nav .lb-brand strong { color: #fff; font-size: 13px; letter-spacing: -.15px; }
 #likhitha-mlflow-nav .lb-brand span { margin-top: 3px; color: #91a0b6; font-size: 10px; }
@@ -30,14 +30,16 @@
 #likhitha-mlflow-nav .lb-project-card span:not(.lb-project-dot) { margin-top: 3px; color: #8998af; font-size: 10px; }
 #likhitha-mlflow-nav .lb-nav-footer { margin-top: auto; padding: 16px 9px 1px; color: #6f7d93; font-size: 10px; }
 body.lb-mlflow-branded #root { width: calc(100% - 232px) !important; margin-left: 232px !important; }
-#likhitha-mlflow-menu-toggle { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; margin: 0 10px 0 8px; padding: 7px; border: 1px solid #42536a; border-radius: 8px; color: #dce7f4; background: #1a2b43; cursor: pointer; vertical-align: middle; }
+#likhitha-mlflow-menu-toggle { position: fixed; z-index: 100000; top: 12px; left: 12px; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 7px; border: 1px solid #42536a; border-radius: 8px; color: #dce7f4; background: #1a2b43; cursor: pointer; }
 #likhitha-mlflow-menu-toggle:hover { color: #fff; background: #29405e; border-color: #59bfb5; }
 #likhitha-mlflow-menu-toggle svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#likhitha-mlflow-user-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; margin: 0 12px 0 9px; border: 1px solid #3c6173; border-radius: 9px; color: #fff; background: linear-gradient(145deg, #18a999, #3275c8); font: 800 10px/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .3px; }
 body.lb-nav-collapsed #likhitha-mlflow-nav { transform: translateX(-100%); }
 body.lb-nav-collapsed #root { width: 100% !important; margin-left: 0 !important; }
 @media (max-width: 760px) {
   #likhitha-mlflow-nav { width: 64px; padding: 15px 7px; }
   #likhitha-mlflow-nav .lb-brand { justify-content: center; padding: 0 0 22px; }
+  #likhitha-mlflow-nav .lb-brand > div { display: none; }
   #likhitha-mlflow-nav .lb-section-label, #likhitha-mlflow-nav .lb-nav-link > span:last-child, #likhitha-mlflow-nav .lb-divider, #likhitha-mlflow-nav .lb-project-card, #likhitha-mlflow-nav .lb-nav-footer { display: none; }
   #likhitha-mlflow-nav .lb-nav-link { justify-content: center; padding: 0; }
   body.lb-mlflow-branded #root { width: calc(100% - 64px) !important; margin-left: 64px !important; }
