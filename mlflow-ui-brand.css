@@ -1,0 +1,29 @@
+#likhitha-mlflow-nav { position: fixed; z-index: 99999; inset: 0 auto 0 0; width: 194px; display: flex; flex-direction: column; padding: 16px 8px 12px; color: #dce4f2; background: linear-gradient(165deg, #303540 0%, #242833 100%); border-right: 1px solid #3b414d; font: 13px/1.4 Inter, ui-sans-serif, system-ui, sans-serif; box-shadow: 7px 0 24px rgba(14, 23, 39, .12); transition: transform .2s ease; }
+#likhitha-mlflow-nav * { box-sizing: border-box; }
+#likhitha-mlflow-nav .lb-brand { display: flex; align-items: center; min-height: 40px; padding: 4px 7px 12px 49px; }
+#likhitha-mlflow-nav .lb-brand strong, #likhitha-mlflow-nav .lb-brand span { display: block; }
+#likhitha-mlflow-nav .lb-brand strong { color: #fff; font-size: 13px; letter-spacing: -.15px; }
+#likhitha-mlflow-nav .lb-brand span { margin-top: 2px; color: #9da8b8; font-size: 10px; }
+#likhitha-mlflow-nav .lb-mode-switch { display: flex; gap: 3px; padding: 3px; margin: 6px 0 15px; border: 1px solid #454d5a; border-radius: 18px; background: #272c36; }
+#likhitha-mlflow-nav .lb-mode-pill { min-width: 0; flex: 1; padding: 6px 4px; border-radius: 14px; color: #adb8c8; text-align: center; text-decoration: none; white-space: nowrap; font-size: 10px; }
+#likhitha-mlflow-nav .lb-mode-pill.lb-mode-active { color: #fff; background: #364657; box-shadow: inset 0 0 0 1px #536579; }
+#likhitha-mlflow-nav .lb-navigation { display: flex; flex-direction: column; gap: 3px; }
+#likhitha-mlflow-nav .lb-nav-link { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; color: #d0d8e4; text-decoration: none; font-weight: 500; transition: background .15s ease, color .15s ease; }
+#likhitha-mlflow-nav .lb-nav-link:hover { color: #fff; background: #3a414e; }
+#likhitha-mlflow-nav .lb-nav-link.lb-active { color: #dceeff; background: #3a5063; border-color: #465b6e; }
+#likhitha-mlflow-nav .lb-nav-icon { width: 17px; flex: 0 0 17px; color: #c3ceda; text-align: center; font-size: 16px; }
+#likhitha-mlflow-nav .lb-new-tag { margin-left: auto; padding: 2px 5px; border-radius: 4px; color: #b7e5f3; background: #315263; font-size: 9px; }
+#likhitha-mlflow-nav .lb-bottom-links { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 12px; }
+#likhitha-mlflow-nav .lb-bottom-links a { display: flex; align-items: center; gap: 9px; min-height: 31px; padding: 0 8px; color: #d0d8e4; text-decoration: none; font-size: 11px; }
+#likhitha-mlflow-nav .lb-bottom-links a:hover { color: #fff; }
+#likhitha-mlflow-nav .lb-bottom-links a > span:first-child { width: 17px; text-align: center; font-size: 14px; }
+#likhitha-mlflow-nav .lb-external { margin-left: -5px; color: #98a8b9; }
+#likhitha-mlflow-nav .lb-nav-footer { padding: 9px 8px 0; color: #8591a1; font-size: 9px; }
+body.lb-mlflow-branded #root { width: calc(100% - 194px) !important; margin-left: 194px !important; }
+#likhitha-mlflow-menu-toggle { position: fixed; z-index: 100000; top: 12px; left: 12px; display: inline-grid; place-items: center; width: 31px; height: 31px; padding: 6px; border: 1px solid #596373; border-radius: 7px; color: #e4edf8; background: #263241; cursor: pointer; }
+#likhitha-mlflow-menu-toggle:hover { color: #fff; background: #3a5063; border-color: #76a6bb; }
+#likhitha-mlflow-menu-toggle svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#likhitha-mlflow-user-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; margin: 0 12px 0 9px; border: 1px solid #3c6173; border-radius: 9px; color: #fff; background: linear-gradient(145deg, #18a999, #3275c8); font: 800 10px/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .3px; }
+body.lb-nav-collapsed #likhitha-mlflow-nav { transform: translateX(-100%); }
+body.lb-nav-collapsed #root { width: 100% !important; margin-left: 0 !important; }
+@media (max-width: 480px) { #likhitha-mlflow-nav { width: 66px; padding: 52px 6px 10px; } #likhitha-mlflow-nav .lb-brand, #likhitha-mlflow-nav .lb-mode-switch, #likhitha-mlflow-nav .lb-nav-link > span:last-child, #likhitha-mlflow-nav .lb-bottom-links, #likhitha-mlflow-nav .lb-nav-footer { display: none; } #likhitha-mlflow-nav .lb-nav-link { justify-content: center; padding: 0; } body.lb-mlflow-branded #root { width: calc(100% - 66px) !important; margin-left: 66px !important; } }

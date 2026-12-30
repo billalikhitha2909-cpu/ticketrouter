@@ -1,6 +1,11 @@
 [core]
     remote = storage
+<<<<<<< HEAD
 [cache]
     dir = /content/drive/MyDrive/TicketRouter-FDE/dvc-cache
 ['remote "storage"']
     url = /content/drive/MyDrive/TicketRouter-FDE/dvc-storage
+=======
+['remote "storage"']
+    url = /content/drive/MyDrive/ticketrouter-dvc
+>>>>>>> origin/main
