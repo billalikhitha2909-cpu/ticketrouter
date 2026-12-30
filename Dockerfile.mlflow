@@ -4,11 +4,13 @@ WORKDIR /app
 
 COPY requirements-mlflow.txt .
 COPY migrate_mlflow.py .
+COPY seed_mlflow.py .
+COPY mlflow-seed/ ./mlflow-seed/
 
 RUN pip install --no-cache-dir --no-compile -r requirements-mlflow.txt
 
 EXPOSE 5000
 
-ENTRYPOINT ["sh", "-c", "python /app/migrate_mlflow.py && exec \"$@\"", "--"]
+ENTRYPOINT ["sh", "-c", "python /app/migrate_mlflow.py && python /app/seed_mlflow.py && exec \"$@\"", "--"]
 
 CMD ["sh", "-c", "export MLFLOW_DISABLE_TELEMETRY=true && export MLFLOW_SERVER_JOB_ENABLE_PERIODIC_TASKS=false && mkdir -p /var/data/artifacts && export _MLFLOW_SERVER_FILE_STORE=sqlite:////var/data/mlflow.db _MLFLOW_SERVER_ARTIFACT_ROOT=mlflow-artifacts:/ _MLFLOW_SERVER_ARTIFACT_DESTINATION=/var/data/artifacts _MLFLOW_SERVER_SERVE_ARTIFACTS=true _MLFLOW_SGI_NAME=uvicorn && exec python -m uvicorn mlflow.server.fastapi_app:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]
