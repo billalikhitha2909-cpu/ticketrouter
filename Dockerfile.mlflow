@@ -3,9 +3,12 @@ FROM python:3.11-slim
 WORKDIR /app
 
 COPY requirements-mlflow.txt .
+COPY migrate_mlflow.py .
 
 RUN pip install --no-cache-dir --no-compile -r requirements-mlflow.txt
 
 EXPOSE 5000
+
+ENTRYPOINT ["sh", "-c", "python /app/migrate_mlflow.py && exec \"$@\"", "--"]
 
 CMD ["sh", "-c", "export MLFLOW_DISABLE_TELEMETRY=true && export MLFLOW_SERVER_JOB_ENABLE_PERIODIC_TASKS=false && mkdir -p /var/data/artifacts && mlflow server --host 0.0.0.0 --port ${PORT:-10000} --workers 1 --backend-store-uri sqlite:////var/data/mlflow.db --artifacts-destination /var/data/artifacts --serve-artifacts"]
