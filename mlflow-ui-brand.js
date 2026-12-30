@@ -30,19 +30,13 @@
   toggle.setAttribute("aria-label", "Collapse MLflow menu");
   toggle.setAttribute("aria-expanded", "true");
   toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`;
-  document.body.append(toggle);
-
-  const userMark = document.createElement("span");
-  userMark.id = "likhitha-mlflow-user-mark";
-  userMark.textContent = "LB";
-  userMark.setAttribute("aria-label", "Likhitha Billa");
 
   const attachToggle = () => {
-    if (userMark.isConnected) return;
+    if (toggle.isConnected) return;
     const docsLink = [...document.querySelectorAll("#root a")].find(
       (link) => link.textContent.trim() === "Docs" && link.href.includes("mlflow.org/docs")
     );
-    if (docsLink) docsLink.insertAdjacentElement("afterend", userMark);
+    if (docsLink) docsLink.insertAdjacentElement("afterend", toggle);
   };
   attachToggle();
   const headerObserver = new MutationObserver(attachToggle);
